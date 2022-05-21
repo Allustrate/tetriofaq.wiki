@@ -1,27 +1,31 @@
-This section goes over some of the less understood mechanics surrounding TETR.IO.
+该章节将介绍 TETR.IO 内部的一些机制。
 
-# TETRA LEAGUE
-TETRA LEAGUE is TETR.IO's premier matchmaking system featured for free for all registered accounts above level 10. While gameplay is very straightforward, 1v1 against another player of similar skill, the exact mechanics behind what the various mechanical values are and how the system itself works are often pondered.
-*also see:*
-* Tenchi's FAQ on 
-    1. [how the game decides what rank you are](https://tetrio.team2xh.net/?t=faq#decide-rank)
-    2. [being unranked after playing ten placement matches](https://tetrio.team2xh.net/?t=faq#placement)
-    3. [matchmaking with players far from your TR](https://tetrio.team2xh.net/?t=faq#rank-match)
-    4. [inconsistent ranks](https://tetrio.team2xh.net/?t=faq#inconsistent-ranks)
-and likely many more
-* [The Tetris Wiki on the TETRA LEAGUE](https://tetris.wiki/TETR.IO#TETRA_LEAGUE)
+# 四连联盟<sup>[TETRA LEAGUE]</sup>
+四连联盟是 TETR.IO 的排位模式，供所有玩家免费游玩，只需注册账号并达到 10 级即可参与。联盟的赛制十分简单——与相似技能的另一名玩家单挑，但部分玩家可能会好奇联盟底层的工作原理与技术参数。
+*参见:*
+* Tenchi FAQ 的以下条目：
+    1. [定段机制](https://tetrio.team2xh.net/?t=faq#decide-rank)
+    2. [定级赛后仍无段位](https://tetrio.team2xh.net/?t=faq#placement)
+    3. [碰到 TR 相差太多的对手](https://tetrio.team2xh.net/?t=faq#rank-match)
+    4. [对手的段位不合实力](https://tetrio.team2xh.net/?t=faq#inconsistent-ranks)
+也许 Wiki 上 TETR.IO 的相关内容也能帮到你
+* [TETR.IO - 俄罗斯方块中文维基](https://tetris.huijiwiki.com/wiki/TETR.IO#.E5.9B.9B.E8.BF.9E.E8.81.94.E7.9B.9FO)
 
-## Rating Deviation
-RD is the number *after* the **±** symbol in your Glicko rating value. "RD" stands for **R**ating **D**eviation. It is a measurement of "How uncertain the Glicko-2 system is of your rating. Lower is better." (according to ingame hover text)
+## 评分偏差值<sup>[Rating Deviation]</sup>
+RD 是 Glicko 评分的 **±** 号之后的数字，其全称是 **Rating Deviation**，也即偏差值。
+偏差值体现了“你 Glicko-2 评分不确定的程度，越低越好”（游戏内文本）。
 
-RD *generally* goes down after playing a match. It is possible to *gain* RD after a match, however. RD limits itself to a value of "60", according to osk, however, some players have  even attained 58 RD. The upper limit of RD is 349, after which, RD will be unable to go any further.
+一场排位赛后，偏差值*通常*会降低，但也有*增高*的情况。
+据 osk，偏差值不会低于 60，但也有一些玩家拿到过 58 的偏差值。
+偏差值在达到是 349 之后就不会继续增长。
 
-RD accumulates at a static rate of "1 RD per day, after a week of inactivity." You can tell whether or not your RD is currently "decaying" by navigating to your TETRA CHANNEL Userpage, found at `https://ch.tetr.io/u/your-username-here` and viewing the Glicko number, looking for an arrow which points in this direction: ↗️
+偏差值会在连续七天未进行排位比赛后，以每天一点的固定速率增加。可在四连频道个人用户页 `https://ch.tetr.io/u/[username]` 中查看你是否处于“不活跃状态”。若你的 Glicko 段位分旁边有 ↗ 的符号，则说明你有一周没打排位了。
 
-## Rank Cutoffs
-Interested in seeing the TETR.IO rank requirements? You may attain this information from [Tenchi's dynamic "TETR.IO STATS" project](https://tetrio.team2xh.net/?t=ranks), however, do note rank cutoffs are very volatile, and that this site only updates at a rate of once per every 6 hours, so this site does **not** host up-to-date or official information!
+## 段位划分
+若想查看 TETR.IO 每个段位的最低分数要求，可前往 [Tenchi 的 "TETR.IO STATS"](https://tetrio.team2xh.net/?t=ranks)。
+该网站每六小时更新一次段位切线，但游戏内的切线实时变化，所以该页面上的信息**仅供参考**。
 
-For some aforementioned up-to-date official information, feel free to visit your TETRA CHANNEL userpage found at `https://ch.tetr.io/u/your-username-here` and inspect the TETRA LEAGUE section. While only vaguely stated, and only shown if ranked, a "progress bar" will be shown below your stats, indicating your global placement, the placement required to reach the next rank, and the placement required to *keep your current rank.*
+若想查看实时切线，可前往四连频道用户页 `https://ch.tetr.io/u/[username]` 的 TETRA LEAGUE 部分。如果你有段位，发挥数据下方会有一个粗略的进度条，显示你的全球排名、升段所需的排名与*保持当前段位*所需的最低排名。
 
 # Handling
 Handling controls how your pieces interact with your sustained input to any of the movement keys. They have a dedicated section in the titular HANDLING section of the ingame CONFIG. Below are some short descriptions of these values.
