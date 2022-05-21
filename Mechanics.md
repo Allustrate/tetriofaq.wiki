@@ -8,6 +8,7 @@
     2. [定级赛后仍无段位](https://tetrio.team2xh.net/?t=faq#placement)
     3. [碰到 TR 相差太多的对手](https://tetrio.team2xh.net/?t=faq#rank-match)
     4. [对手的段位不合实力](https://tetrio.team2xh.net/?t=faq#inconsistent-ranks)
+
 也许 Wiki 上 TETR.IO 的相关内容也能帮到你
 * [TETR.IO - 俄罗斯方块中文维基](https://tetris.huijiwiki.com/wiki/TETR.IO#.E5.9B.9B.E8.BF.9E.E8.81.94.E7.9B.9FO)
 
