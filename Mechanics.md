@@ -28,43 +28,50 @@ RD 是 Glicko 评分的 **±** 号之后的数字，其全称是 **Rating Deviat
 
 若想查看实时切线，可前往四连频道用户页 `https://ch.tetr.io/u/[username]` 的 TETRA LEAGUE 部分。如果你有段位，发挥数据下方会有一个粗略的进度条，显示你的全球排名、升段所需的排名与*保持当前段位*所需的最低排名。
 
-# Handling
-Handling controls how your pieces interact with your sustained input to any of the movement keys. They have a dedicated section in the titular HANDLING section of the ingame CONFIG. Below are some short descriptions of these values.
-*also see:*
-* [25Pi25's YouTube video](https://www.youtube.com/watch?v=rKQZdRu6_g0 "How to properly set your TETR.IO Handling!") summarizing how to set your handling.
-* [This instinctual `.gif` file](https://cdn.discordapp.com/attachments/813901028394795078/871859207605985300/DAS_and_ARR.gif) everyone keeps sharing to which I cannot attribute to anyone at this point.
-* Tenchi's FAQ on the difference between TETR.IO and Jstris handling
-    * A commonly suggested workaround if changing between the two games is really simple, just do some quick addition:
+# 操作参数
+操作参数可调整持续按键时方块的移动属性。玩家可在 CONFIG 设置选单中 HANDLING 部分调整操作参数。下面将简要介绍游戏中可供调整的操作参数。
+*参见:*
+* [25Pi25 的 YouTube 视频](https://www.youtube.com/watch?v=rKQZdRu6_g0 "How to properly set your TETR.Io Handling!") - 简要提供了调整操作参数的建议。
+* [这个 `.gif` 图片](https://cdn.discordapp.com/attachments/813901028394795078/871859207605985300/DAS_and_ARR.gif) - 原作者不明，但在 TETR.IO 社区广为流传。
+* Tenchi 的 FAQ 中关于 TETR.IO 与 Jstris 参数的差异
+    * 简而言之，满足以下公式：
     > `TETR.IO ARR = Jstris ARR`->**`TETR.IO DAS = Jstris DAS + Jstris ARR`**
-## Auto Repeat Rate
-`[A]`uto `[R]`epeat `[R]`ate<!-- you may take my bold, but yer never taking my bracket design language!!! -->(lower is faster: 0 is instantaneous): This slider controls how quickly pieces move around while holding the left or right movement keys. It's well known that an "optimal" ARR is 0: when ARR is this value, pieces teleport instantly upon DAS charge, allowing for extremely fast play. Good [finesse](https://tetrio.team2xh.net/?t=faq#finesse "Tenchi's FAQ on finesse") is a must-have if using this handling, however!
 
-## Delayed Auto Shift
-`[D]`elayed `[A]`uto `[S]`hift(lower is faster): This slider controls how long you hold the left or right movement keys before engaging ARR. To put it simply: 
-* DAS is how long you hold L/R before the piece goes brrrr
-* ARR is how *quickly* the piece goes brrrr. 
+## 移动重复延迟<sup>[Auto Repeat Rate]</sup>
+移动重复延迟（`[A]`uto `[R]`epeat `[R]`ate<!--行吧我就保留你这格式了，算你厉害。 - xb--><!-- you may take my bold, but yer never taking my bracket design language!!! -->（越低越快，零为瞬移）：ARR 影响方块在持续按下向左或向右时，方块移动的速率。当 ARR 为零时，方块在 DAS 充能完毕后就会撞墙，这样极大提升了操作速度，因此有人将零 ARR 称为“最优” ARR。然而，其性能几乎只有在[极简操作](https://tetris.huijiwiki.com/p/3456 "极简操作 - 俄罗斯方块中文而维基")下才能得到完全发挥。
 
-Optimal DAS values largely differ from player to player, so experiment around with different ones! *(hint: you may test your current handling settings from the TEST button in the top right of the HANDLING section)*
+## 自动移动延迟<sup>[Delayed Auto Shift]</sup>
+自动移动延迟（`[D]`elayed `[A]`uto `[S]`hift（越低越快）：ARR 生效前需要持续按下方向键的时间。简而言之：
 
-## DAS Cut Delay
-`[D]`AS `[C]`ut `[D]`elay(higher is slower: 0 disables the system): An experimental and complicated handling setting, DAS Cut Delay hasn't seen much use in professional play. DAS Cut Delay introduces a set of pauses to active DAS, every time one of the two following actions occur:
-1. A piece is rotated: 
+ > **Let the bass kick O-----o-o-o-o-o-o-o-o-o-o**
+* O和第一个o之间的等待时间可理解为 DAS
+* 后续的 o 之间的重复时间可理解为 ARR。
 
+上文来自[俄罗斯方块中文导航]([https://farter.cn/nav)。
+
+“最优” DAS 因人而异，可通过 HANDLING 章节的 TEST 按钮来测试 DAS 是否趁手。
+
+## DAS 打断延迟<sup>[DAS Cut Delay]</sup>
+`[D]`AS `[C]`ut `[D]`elay（越高越慢，若为零则不生效）：作为一项较复杂的实验性参数，高端玩家很少特意使用 DCD。
+DAS 打断将在以下情况下生效，打断期间内，DAS 无法充能：
+1. 方块旋转：
 > <img width="203" height="222" src="https://user-images.githubusercontent.com/64891705/153951912-55dc0c8f-199f-412c-9c36-5fd0b5f3f30d.gif">
-
-2. A piece is spawned: 
-
+2. 新方块生成
 > <img width="202" height="239" src="https://user-images.githubusercontent.com/64891705/153951952-e8c4ef71-05b3-4162-bb4b-c1409ec44b99.gif">
 
-If either of these actions occur, **DAS is "paused"**, or "cut" for the amount of frames DCD is configured to. It primarily targets 0ARR play, and aims to make certain finesse moves possible while keeping DAS charged, as well as reducing possible misdrops.
+发生上述两种操作时，**DAS 停止充能**一段时间，这段时间即为 DCD。DCD 主要针对 0ARR 环境，旨在让 DAS 充能的情况下完成特定的极简操作。该参数也可以避免操作失误。
 
 > [➔ A common value for it would be around 1 or 2 frames.](https://tetr.io/about/patchnotes/#chlog_5_0_0)
 
-## Soft Drop Factor
-`[S]`oft `[D]`rop `[F]`actor(higher is faster: ♾️ is instantaneous): This slider controlshow quickly your piece will soft drop, given you are holding the soft drop key. It doesn't necessarily multiply current gravity, as you can still soft drop in zero gravity.(0 times anything, even infinity, equals 0)
-An optimal value for this would be ♾️, as stacks that require partial soft drops to tuck pieces in is just *not a good stack.* If this functionality is a dealbreaker for you, limiting yourself to 20X or lower, then you have bigger issues to worry about.
+## 软降倍率<sup>[Soft Drop Factor]</sup>
+> 其实应该叫软降速率倍率的……但是太拗口了。
 
-### Sonic Drop
+`[S]`oft `[D]`rop `[F]`actor（越高越快，♾️是瞬降）：该参数控制方块在按下软降时，方块降落的速度。该参数并不一定要乘上当前的重力，毕竟零重力下方块还是可以软降。（小学数学：零乘任何数都是零，即使是无穷大）
+推荐将这一参数设置为 ♾️。毕竟需要大量软降的堆叠只能算是[半完整堆叠](https://tetris.huijiwiki.com/p/3451)。
+如果你觉得高 SDF 有悖常识，甚至要把它设置到 20X 甚至更低，那你的问题可能出在别的地方。<!--啥呀这-->
+
+### 瞬降
+如果想要做 T-Spin 或者其他“不锁定的硬降”，就把 SDF 拉到 ♾️ 吧！这样，一按下软降，方块就会马上落到堆叠上方了。
 To execute a "hard drop without placing the piece", such as those extremely fast T-Spins, turn this slider in the CONFIG to ♾️! Then, use your soft drop key as normal: the piece will rocket down to the bottom instantly now!
 
 ![](https://cdn.discordapp.com/attachments/673303546564968566/897711015981113404/unknown.png)
