@@ -71,40 +71,49 @@ DAS 打断将在以下情况下生效，打断期间内，DAS 无法充能：
 如果你觉得高 SDF 有悖常识，甚至要把它设置到 20X 甚至更低，那你的问题可能出在别的地方。<!--啥呀这-->
 
 ### 瞬降
-如果想要做 T-Spin 或者其他“不锁定的硬降”，就把 SDF 拉到 ♾️ 吧！这样，一按下软降，方块就会马上落到堆叠上方了。
-To execute a "hard drop without placing the piece", such as those extremely fast T-Spins, turn this slider in the CONFIG to ♾️! Then, use your soft drop key as normal: the piece will rocket down to the bottom instantly now!
+如果想要做 T-Spin 或者其他“不锁定的硬降”，就把 SDF 拉到 ♾️ 吧！这样，一按下软降，方块就会马上落到堆叠上面了。
 
 ![](https://cdn.discordapp.com/attachments/673303546564968566/897711015981113404/unknown.png)
 
-# Super Rotation System
-"SRS", or, as this anagram expands to, "`[S]`uper `[R]`otation `[S]`ystem", is the driving force behind how the game handles rotations that intersect the stack. This system has some seemingly inconsistent and unconventional behaviors, especially for certain tucks, so here's some illustrations on such spins.
-*also see:*
-* The Tetris Wiki on
-1. [TETR.IO's 180 kicks](https://tetris.wiki/TETR.IO#180_Kicks)
-2. [SRS+](https://tetris.wiki/TETR.IO#SRS.2B)
-3. [SRS in general](https://tetris.wiki/Super_Rotation_System)
-* [The Hard Drop Wiki on SRS](https://harddrop.com/wiki/SRS)
+# 超级旋转系统<sup>[Super Rotation System]</sup>
+"SRS"，也即`[S]`uper `[R]`otation `[S]`ystem，超级旋转系统，是现代方块通用的旋转系统。
 
-## ZS Spins
+与其他旋转系统，如 TGM 系列中的 ARS 一样，SRS 控制了方块在堆叠中旋转的方式。
+
+相较于其他旋转系统，SRS 在方块的扭转等方面有若干特性，下面的几个链接将带你了解这些特殊的扭转特性：
+* 俄罗斯方块中文维基的这些内容：
+1. [TETR.IO 的 180 度踢墙](https://tetris.huijiwiki.com/wiki/TETR.IO#180度踢墙)
+2. [SRS+](https://tetris.huijiwiki.com/wiki/TETR.IO#SRS.2B)
+3. [SRS](https://tetris.huijiwiki.com/wiki/SRS)
+
+## S-Spin 与 Z-Spin
 <img align="right" width="232" height="230" src="https://files.catbox.moe/cvoofj.gif">
 <img align="right" width="232" height="230" src="https://files.catbox.moe/yau2oj.gif">
 
-Z and S tucks can be confusing to new players, since they rely on impulsively developed rotation systems which carry somewhat unconventional definitions of symmetry; this system, known as SRS, is likely why you're failing to execute successful Z or S spins.
+> 红左绿右，有墙则反。 ——xb 自编的记忆口诀。
 
-**To execute a wall-less Z spin**, starting from the spawn position, press the **counter clockwise** rotation key, then soft drop and press the **counter clockwise** rotation key once more: (here's an easy way to remember this, assuming you have the default guideline controls: press the **"z"** key twice to **z** spin)
-If there is any walls spanning across both sides, as shown in the second half of this gif, simply reverse the rotations and *press the neutral **clockwise** rotation key twice*, instead.
+新玩家可能较难理解 S-Spin 与 Z-Spin，因为 SRS 的制作并没有太多考虑，只是给“对称”下了几个反常的定义。正是这些定义让新玩家常常无法完成 S-Spin 与 Z-Spin。
 
-**To execute a wall-less S spin**, starting from the spawn position, press the **clockwise** rotation key, soft drop, and press the **clockwise** rotation key once again: (many new players default to *only* rotating clockwise, as the only feasible key to rotate is the up arrow key, next to all other movement keys. This is why S spins may appear "easier" to a new user.)
-Assuming two walls exists, such as the one shown in the second half of this gif, simply reverse the rotations and *press the opposite **counter clockwise** rotation key twice*, instead.
+**如果没有墙，完成 Z-Spin** 需要从初始朝向**逆时针**旋转一次，软降，然后再用**逆时针**把方块塞进去。
 
-# /set Command Usage
-The ingame `/set` command has plenty of valid use case scenarios, but at the end of the day, it still is what you make out of it. That said, here's a bunch of reference to make the most out of this command, without straining your hands typing a preset out manually!
+> 大多数左手旋转玩家把 Z 键设为逆时针的按键，所以 **Z-Spin** 需要按两次 **Z** 键 ——Zaptor 的助记法。
 
-## Automatic Solutions
-First, we'll go over automated solutions, from least intrusive to most:
-* [Zudo](https://kagar.in/ "Zudo's homepage")'s [Autohost project](https://gitlab.com/Zudo/autohost/ "Source repository -- unrecommended for casual users") includes several commands for room presets. Please refer to this [ingame bot](https://ch.tetr.io/u/autohost)'s [documentation to get started](https://gitlab.com/Zudo/autohost/-/wikis/Get-Started). Once you have your room configured the way you like, use the command `!savepreset <name>`  to save it as a preset. You can then load the settings in the future with `!preset <name>`, or delete them with `!delpreset <name>`. There are a handful of built-in presets that you can view by simply running `!preset`.
-* [Zutatensuppe](https://github.com/Zutatensuppe "Zutatensuppe's Github profile")'s custom JavaScript bookmarklet: a quick how-to guide is included both [here](https://github.com/Zutatensuppe/tetrio-preset) and [here](https://www.reddit.com/r/Tetris/comments/r3o5w3/preset_tool_for_custom_multiplayer_room_settings/), alongside source code for the bookmarklet itself.
-* [aznguy.mp4](http://aznguy.com/ "aznguy.mp4's homepage")'s console solution: paste the following code into your browser's devtools, accessible by using `F12` in most scenarios(including TETR.IO desktop), to dump your current room's properties into the console. This is a bit of a blunt solution, and it will include lots of extra definitions that would otherwise be assumed(as default settings), so only use this as an inbetween while creating `/set` presets from scratch!
+反之，若两边都有墙（如 gif 的后半部分），就需要**顺时针**旋转两次了。
+
+**如果没有墙，完成 S-Spin** 需要从初始朝向**顺时针**旋转一次，软降，然后再用**顺时针**把方块塞进去。
+
+> 大多数新手只会使用上键顺时针单向旋转，所以 S-Spin 对新玩家可能“更简单”。
+
+反之，若两边都有墙（如 gif 的后半部分），就需要**逆时针**旋转两次了。
+
+# /set 指令用法
+游戏内的 `/set` 指令有多种使用场合，大部分由社区玩家开发。下面提供了其中主要指令的用法，这样你就不用在游戏中花时间翻找指令列表了。
+
+## 自动填充
+以下方式按对游戏底层代码的影响程度排列，从低到高：
+* [Zudo](https://kagar.in/ "Zudo 的个人主页")的 [Autohost 项目](https://gitlab.com/Zudo/autohost/ "源码仓库 -- 不推荐一般用户访问")有若干房间预设的代码。可参照该[游戏内 bot](https://ch.tetr.io/u/autohost) 的[使用方式](https://gitlab.com/Zudo/autohost/-/wikis/Get-Started)。设定好房间之后，使用代码 `!savepreset <name>` 即可保存。日后可使用 `!preset <name>` 或 `!delpreset <name>` 来使用或删除这些预设。该项目自带一些预设，可使用 `!preset` 浏览。
+* [Zutatensuppe](https://github/com/Zutatensuppe "Zutatensuppe 的 Github 用户页)的自定义 JavaScript 书签：[快速指南 1](https://github.com/Zutatensuppe/tetrio-preset)、[快速指南 2](https://www.reddit.com/r/Tetris/comments/r3o5w3/preset_tool_for_custom_multiplayer_room_settings/)。两篇指南中都有该项目的源代码。
+* [aznguy.mp4](http://aznguy.com "aznguy.mp4 的主页")的控制台解决方案：将夏磊代码复制到浏览器的开发者工具中（默认通过 `F12` 打开），以将该房间的属性输入到控制台中。该方法对游戏底层代码影响交大，且需要输入大量额外默认的定义。因此，该方法只适用于从零新建 `/set` 预设的情况。
 ```js
 var configs = document.getElementsByClassName("room_config_item")
 var cmd = '/set '
