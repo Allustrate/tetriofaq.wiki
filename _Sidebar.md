@@ -1,0 +1,1 @@
+简中网页版已上线！ [链接](https://allustrate.github.io/tetriofaq)!
